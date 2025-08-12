@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trippy Audio Visualizer</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-steampunk-rainbow">
+
+<header>
+  <h1 id="pageTitle">Audio Visualizer</h1>
+  <div id="mediaInfo"></div>
+  <div class="controls">
+    <label class="file-label" for="fileInput" title="Load audio or video (max 10 minutes)">Choose Audio/Video File</label>
+    <input type="file" id="fileInput" accept="audio/*,video/*" />
+
+    <label for="positionSelect" title="Visualizer vertical position">Position</label>
+    <select id="positionSelect" title="Visualizer vertical position">
+      <option value="top">Top</option>
+      <option value="middle" selected>Middle</option>
+      <option value="bottom">Bottom</option>
+    </select>
+
+    <label for="waveDirectionSelect" title="Bars wave style">Wave Direction</label>
+    <select id="waveDirectionSelect" title="Wave Direction">
+      <option value="normal">Normal</option>
+      <option value="center-heavy" selected>Center Heavy</option>
+      <option value="reverse">Reverse</option>
+    </select>
+
+    <label for="themeSelect" title="Visualizer theme colors">Theme</label>
+    <select id="themeSelect" title="Choose a theme">
+
+      <!-- Existing Normal Themes -->
+      <option value="steampunk-rainbow" selected>Steampunk Rainbow</option>
+      <option value="classic-steampunk">Classic Steampunk</option>
+      <option value="bronze-glow">Bronze Glow</option>
+      <option value="copper-flame">Copper Flame</option>
+      <option value="rusty-steel">Rusty Steel</option>
+      <option value="dark-emerald">Dark Emerald</option>
+      <option value="midnight-fire">Midnight Fire</option>
+      <option value="burnished-brass">Burnished Brass</option>
+      <option value="antique-gold">Antique Gold</option>
+      <option value="verdigris-patina">Verdigris Patina</option>
+      <option value="oil-slick">Oil Slick</option>
+      <option value="smoky-copper">Smoky Copper</option>
+      <option value="glowing-ember">Glowing Ember</option>
+      <option value="faded-iron">Faded Iron</option>
+      <option value="neon-wave">Neon Wave</option>
+      <option value="galaxy">Galaxy</option>
+      <option value="electric-blue">Electric Blue</option>
+      <option value="firestorm">Firestorm</option>
+      <option value="ice-crystal">Ice Crystal</option>
+      <option value="psychedelic-rainbow">Psychedelic Rainbow</option>
+
+      <!-- New Normal Themes -->
+      <option value="solar-flare">Solar Flare</option>
+      <option value="ocean-breeze">Ocean Breeze</option>
+      <option value="vintage-copper">Vintage Copper</option>
+      <option value="deep-space">Deep Space</option>
+      <option value="ice-frost">Ice Frost</option>
+      <option value="molten-bronze">Molten Bronze</option>
+
+      <!-- New Rainbow Bar Themes -->
+      <option value="neon-spectrum">Neon Spectrum</option>
+      <option value="prism-shift">Prism Shift</option>
+
+      <!-- Special Themes -->
+      <option value="blackhole-swirl">Blackhole Swirl</option>
+      <option value="falling-bars">Falling Bars</option>
+      <option value="psychedelic-wave">Psychedelic Wave</option>
+      <option value="pulse-glow">Pulse Glow</option>
+      <option value="solar-orbit">Solar Orbit</option>
+      <option value="rainfall">Rainfall</option>
+      <option value="heartbeat">Heartbeat</option>
+      <option value="wave-rider">Wave Rider</option>
+      <option value="vortex-spin">Vortex Spin</option>
+      <option value="echo-rings">Echo Rings</option>
+
+      <!-- Experimental / Hybrid Specials -->
+      <option value="glass-prism">Glass Prism</option>
+      <option value="smoke-trail">Smoke Trail</option>
+      <option value="electric-surge">Electric Surge</option>
+
+    </select>
+
+    <button id="toggleVisualizerBtn" title="Toggle Visualizer (V)">Hide Visualizer (V)</button>
+    <button id="downloadBtn" title="Download visualizer recording">Download MP4</button>
+  </div>
+</header>
+
+<main>
+  <canvas id="visualizer" class="position-middle"></canvas>
+  <audio id="audioPlayer" crossorigin="anonymous" style="display:none"></audio>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

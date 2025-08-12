@@ -1,0 +1,524 @@
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #241f1a 0%, #5a4c3d 100%);
+  color: #d9c7a5;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+header {
+  height: 64px;
+  background: linear-gradient(90deg, #4e3b23, #2d2213);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  gap: 10px;
+  flex-wrap: wrap;
+  user-select: none;
+  border-bottom: 3px solid #b38b4f;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.7);
+  transition: background-color 0.5s ease;
+}
+header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+  flex-shrink: 0;
+  color: #d9c7a5;
+  text-shadow: 0 0 4px #b38b4f;
+  letter-spacing: 0.03em;
+}
+#mediaInfo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #eee;
+  margin-left: 1rem;
+  user-select: text;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-grow: 1;
+}
+.controls label,
+.controls button,
+.controls select {
+  font-weight: 600;
+  color: #d9c7a5;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  text-shadow: 0 0 3px #331f00;
+}
+.controls select {
+  background-color: #3e2f1a;
+  border: 1.8px solid #b38b4f;
+  border-radius: 6px;
+  color: #d9c7a5;
+  padding: 5px 9px;
+  min-width: 110px;
+  transition: background-color 0.3s ease;
+  box-shadow: inset 0 0 5px #856c3a;
+}
+.controls select:hover {
+  background-color: #574522;
+}
+.controls button {
+  background-color: #3e2f1a;
+  border: 1.8px solid #b38b4f;
+  border-radius: 6px;
+  padding: 7px 16px;
+  color: #d9c7a5;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 0 10px #b38b4f inset;
+}
+.controls button:hover {
+  background-color: #574522;
+  box-shadow: 0 0 20px #d9c7a5 inset;
+}
+/* File input styling */
+#fileInput {
+  display: none;
+}
+.file-label {
+  background-color: #3e2f1a;
+  border: 1.8px solid #b38b4f;
+  border-radius: 6px;
+  padding: 7px 16px;
+  cursor: pointer;
+  color: #d9c7a5;
+  user-select: none;
+  text-shadow: 0 0 4px #331f00;
+  transition: background-color 0.3s ease;
+  box-shadow: inset 0 0 10px #856c3a;
+}
+.file-label:hover {
+  background-color: #574522;
+  box-shadow: 0 0 20px #d9c7a5 inset;
+}
+
+main {
+  position: relative;
+  height: calc(100vh - 64px); /* height minus header */
+}
+
+/* Base visualizer styles */
+#visualizer {
+  width: 200vw;
+  max-width: 1400px;
+  height: 250px;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 5;
+  background: transparent;
+  margin: 0 auto;
+  transition: top 0.4s ease, bottom 0.4s ease, transform 0.4s ease;
+}
+
+/* Positioned below header (64px) + 10px margin */
+.position-top {
+  top: 74px;
+  bottom: auto;
+  transform: translateX(-50%);
+}
+
+/* Centered vertically, with adjustable vertical offset */
+.position-middle {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, calc(-50% + var(--middle-vertical-offset, 0px)));
+}
+
+/* Positioned above bottom by 50px margin */
+.position-bottom {
+  bottom: 50px;
+  top: auto;
+  transform: translateX(-50%);
+}
+
+/* Theme backgrounds with individual gradients */
+
+body.theme-steampunk-rainbow {
+  background: linear-gradient(
+    135deg,
+    #322a21 0%,
+    #b68e4c 35%,
+    #bf7b38 65%,
+    #2e1c13 100%
+  );
+}
+
+body.theme-classic-steampunk {
+  background: linear-gradient(135deg, #3b2f2f 0%, #7a5c3f 100%);
+}
+body.theme-bronze-glow {
+  background: linear-gradient(135deg, #4b3a2e 0%, #8e6e4f 100%);
+}
+body.theme-copper-flame {
+  background: linear-gradient(135deg, #502c21 0%, #b2562d 100%);
+}
+body.theme-rusty-steel {
+  background: linear-gradient(135deg, #3b3c40 0%, #7e6f64 100%);
+}
+body.theme-dark-emerald {
+  background: linear-gradient(135deg, #083d32 0%, #2d8c6f 100%);
+}
+body.theme-midnight-fire {
+  background: linear-gradient(135deg, #320202 0%, #8a0c0c 100%);
+}
+body.theme-burnished-brass {
+  background: linear-gradient(135deg, #503a17 0%, #ad863d 100%);
+}
+body.theme-antique-gold {
+  background: linear-gradient(135deg, #6b4d16 0%, #c3a552 100%);
+}
+body.theme-verdigris-patina {
+  background: linear-gradient(135deg, #2d574a 0%, #7ac1aa 100%);
+}
+body.theme-oil-slick {
+  background: linear-gradient(135deg, #102832 0%, #2f687d 100%);
+}
+body.theme-smoky-copper {
+  background: linear-gradient(135deg, #4e3824 0%, #b57d4e 100%);
+}
+body.theme-glowing-ember {
+  background: linear-gradient(135deg, #5a220a 0%, #db6a21 100%);
+}
+body.theme-faded-iron {
+  background: linear-gradient(135deg, #2d2e3a 0%, #72728a 100%);
+}
+body.theme-electric-blue {
+  background: linear-gradient(135deg, #0ff 0%, #004466 100%);
+}
+body.theme-firestorm {
+  background: linear-gradient(135deg, #ff4e00 0%, #660000 100%);
+}
+body.theme-ice-crystal {
+  background: linear-gradient(135deg, #a0eaff 0%, #005577 100%);
+}
+
+/* Animated gradient themes with their own unique animations */
+body.theme-psychedelic-rainbow {
+  background: linear-gradient(
+    135deg,
+    #ff00ff 0%,
+    #00ffff 25%,
+    #ffff00 50%,
+    #ff0000 75%,
+    #00ff00 100%
+  );
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: rainbowBG 10s linear infinite;
+}
+
+body.theme-psychedelic-wave {
+  background: linear-gradient(135deg, #d62376 0%, #22007e 50%, #6df6f6 100%);
+  background-size: 400% 400%;
+  animation: psychedelicBG 10s ease-in-out infinite alternate;
+}
+
+body.theme-pulse-glow {
+  background: linear-gradient(270deg, #ff0055 0%, #220066 100%);
+  background-size: 400% 400%;
+  animation: pulseBG 6s ease-in-out infinite alternate;
+}
+
+/* Non-gradient or solid color themes */
+body.theme-neon-wave {
+  background: radial-gradient(circle at center, #0ff 10%, #03c 80%);
+}
+body.theme-galaxy {
+  background: radial-gradient(circle at center, #0b0033, #1a0044, #3a0059, #1a0044, #0b0033);
+}
+
+/* Blackhole Swirl: bigger with glowing swirl */
+body.theme-blackhole-swirl {
+  background: black;
+  position: relative;
+}
+body.theme-blackhole-swirl::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 150vw;
+  height: 150vh;
+  background:
+    radial-gradient(circle at center, #222222 0%, transparent 70%),
+    radial-gradient(circle at 30% 30%, #440044 10%, transparent 50%),
+    radial-gradient(circle at 70% 70%, #440044 10%, transparent 50%);
+  opacity: 0.15;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: swirlGlow 40s linear infinite;
+}
+
+/* Falling Bars: bigger gradient, vertical animation */
+body.theme-falling-bars {
+  background: linear-gradient(180deg, #00111f 0%, #050525 100%);
+  background-size: 400% 400%;
+  animation: fallingBarsAnim 20s linear infinite;
+}
+
+/* Common animations definitions */
+@keyframes rainbowBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes psychedelicBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes pulseBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes swirlGlow {
+  0% {
+    background-position: 50% 50%, 30% 30%, 70% 70%;
+  }
+  50% {
+    background-position: 45% 45%, 25% 35%, 75% 65%;
+  }
+  100% {
+    background-position: 50% 50%, 30% 30%, 70% 70%;
+  }
+}
+@keyframes fallingBarsAnim {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+/* Apply the rainbowBG animation to all gradient themes WITHOUT their own unique animation */
+body.theme-steampunk-rainbow,
+body.theme-classic-steampunk,
+body.theme-bronze-glow,
+body.theme-copper-flame,
+body.theme-rusty-steel,
+body.theme-dark-emerald,
+body.theme-midnight-fire,
+body.theme-burnished-brass,
+body.theme-antique-gold,
+body.theme-verdigris-patina,
+body.theme-oil-slick,
+body.theme-smoky-copper,
+body.theme-glowing-ember,
+body.theme-faded-iron,
+body.theme-electric-blue,
+body.theme-firestorm,
+body.theme-ice-crystal {
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: rainbowBG 15s linear infinite;
+}
+/* =======================
+   NEW THEMES
+   ======================= */
+
+/* ===== Normal Themes ===== */
+
+body.theme-solar-flare {
+  background: linear-gradient(135deg, #ff7f00 0%, #ffcc00 50%, #ff3300 100%);
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: rainbowBG 20s linear infinite;
+}
+
+body.theme-ocean-breeze {
+  background: linear-gradient(135deg, #4ca1af 0%, #c4e0e5 100%);
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: rainbowBG 25s linear infinite;
+}
+
+body.theme-vintage-copper {
+  background: linear-gradient(135deg, #7c4a0a 0%, #b07f38 100%);
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: rainbowBG 18s linear infinite;
+}
+
+body.theme-deep-space {
+  background: linear-gradient(135deg, #0b0033 0%, #19004c 50%, #440077 100%);
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: rainbowBG 22s linear infinite;
+}
+
+body.theme-ice-frost {
+  background: linear-gradient(135deg, #a0eaff 0%, #c7f0ff 50%, #005577 100%);
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: rainbowBG 20s linear infinite;
+}
+
+body.theme-molten-bronze {
+  background: linear-gradient(135deg, #b56318 0%, #ffb347 100%);
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: rainbowBG 19s linear infinite;
+}
+
+/* ===== Rainbow Bar Themes ===== */
+
+body.theme-neon-spectrum {
+  background: linear-gradient(
+    135deg,
+    #ff00ff 0%,
+    #00ffff 25%,
+    #ffff00 50%,
+    #ff0000 75%,
+    #00ff00 100%
+  );
+  background-size: 400% 400%;
+  animation: rainbowBG 8s linear infinite;
+}
+
+body.theme-prism-shift {
+  background: linear-gradient(
+    135deg,
+    #f72585 0%,
+    #3a0ca3 25%,
+    #4361ee 50%,
+    #4cc9f0 75%,
+    #f72585 100%
+  );
+  background-size: 400% 400%;
+  animation: psychedelicBG 10s ease-in-out infinite alternate;
+}
+
+/* ===== Special Themes ===== */
+
+/* Solar Orbit: bars arranged in circle, rotate */
+/* Background */
+body.theme-solar-orbit {
+  background: radial-gradient(circle at center, #1a1a2e 0%, #16213e 70%, #0f3460 100%);
+}
+
+/* Rainfall: dark gradient with slow vertical background animation */
+body.theme-rainfall {
+  background: linear-gradient(180deg, #001022 0%, #000a1a 100%);
+  background-size: 400% 400%;
+  animation: fallingBackground 25s linear infinite;
+}
+
+@keyframes fallingBackground {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+
+/* Heartbeat: dark red with pulsing background */
+body.theme-heartbeat {
+  background: linear-gradient(135deg, #440000 0%, #8a0000 50%, #440000 100%);
+  background-size: 300% 300%;
+  animation: pulseBG 4s ease-in-out infinite alternate;
+}
+
+/* Wave Rider: smooth blue-purple wave background */
+body.theme-wave-rider {
+  background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 50%, #4cc9f0 100%);
+  background-size: 400% 400%;
+  animation: psychedelicBG 12s ease-in-out infinite alternate;
+}
+
+/* Vortex Spin: swirling dark purple spiral */
+body.theme-vortex-spin {
+  background: radial-gradient(circle at center, #1b0031 0%, #3a0070 80%, #000014 100%);
+  position: relative;
+}
+
+/* Echo Rings: expanding circle pulses */
+body.theme-echo-rings {
+  background: radial-gradient(circle at center, #111 0%, #222 40%, #000 90%);
+  animation: pulseBG 6s ease-in-out infinite alternate;
+}
+
+/* Glass Prism: translucent blue/purple with subtle sheen */
+body.theme-glass-prism {
+  background: linear-gradient(135deg, rgba(100, 130, 180, 0.8) 0%, rgba(150, 160, 210, 0.5) 100%);
+  backdrop-filter: blur(4px);
+  position: relative;
+}
+
+/* Smoke Trail: dark with faint smoke-like gradients */
+body.theme-smoke-trail {
+  background: linear-gradient(135deg, #222 0%, #555 50%, #222 100%);
+  background-size: 200% 200%;
+  animation: fallingBarsAnim 40s linear infinite;
+}
+
+/* Electric Surge: dark with electric blue flickers */
+body.theme-electric-surge {
+  background: linear-gradient(135deg, #001f3f 0%, #004080 100%);
+  animation: pulseBG 5s ease-in-out infinite alternate;
+}
+
+/* ==== Reuse your existing animations ==== */
+
+@keyframes fallingBarsAnim {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+@keyframes pulseBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes psychedelicBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes rainbowBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
